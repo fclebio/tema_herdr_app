@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" xml:space="preserve" width="1280" height="1280" viewBox="0 0 1280 1280">
+  <!-- Drawn square and centered so Quick Look renders it 1:1; scripts/build-preview.sh crops it to 1280x800. -->
+  <!-- Box Black Franci: a sample terminal drawn in the theme's own colors. -->
+  <style>
+    text { font-family: "JetBrains Mono", Menlo, monospace; font-size: 17px; }
+    .fg { fill: #9fef00; }
+    .dim { fill: #767676; }
+    .red { fill: #cc0403; } .bred { fill: #f2201f; }
+    .grn { fill: #19cb00; } .bgrn { fill: #23fd00; }
+    .yel { fill: #cecb00; } .byel { fill: #fffd00; }
+    .blu { fill: #0d73cc; } .bblu { fill: #1a8fff; }
+    .mag { fill: #cb1ed1; } .bmag { fill: #fd28ff; }
+    .cyn { fill: #0dcdcd; } .bcyn { fill: #14ffff; }
+    .wht { fill: #dddddd; } .bwht { fill: #ffffff; }
+    .label { font-size: 13px; fill: #767676; }
+  </style>
+
+  <rect width="1280" height="1280" fill="#000000"/>
+  <g transform="translate(0,240)">
+
+  <!-- window frame -->
+  <rect x="40" y="36" width="1200" height="728" rx="12" fill="#000000" stroke="#1f2a1a" stroke-width="2"/>
+  <rect x="40" y="36" width="1200" height="40" rx="12" fill="#0b0f08"/>
+  <rect x="40" y="64" width="1200" height="12" fill="#0b0f08"/>
+  <circle cx="68" cy="56" r="7" fill="#f2201f"/>
+  <circle cx="92" cy="56" r="7" fill="#fffd00"/>
+  <circle cx="116" cy="56" r="7" fill="#23fd00"/>
+  <text x="640" y="61" text-anchor="middle" class="dim" style="font-size:14px">Box Black Franci · herdr</text>
+
+  <!-- prompt + ls -->
+  <text x="72" y="120"><tspan class="bgrn">franci</tspan><tspan class="dim">@</tspan><tspan class="bcyn">box</tspan> <tspan class="bblu">~/projects/api</tspan> <tspan class="mag">(main)</tspan> <tspan class="fg">$ ls -la</tspan></text>
+  <text x="72" y="148" class="fg">drwxr-xr-x  <tspan class="bblu">src/</tspan>        drwxr-xr-x  <tspan class="bblu">tests/</tspan>      -rw-r--r--  <tspan class="wht">README.md</tspan></text>
+  <text x="72" y="174" class="fg">-rwxr-xr-x  <tspan class="bgrn">deploy.sh</tspan>   -rw-r--r--  <tspan class="yel">package.json</tspan>  lrwxr-xr-x  <tspan class="bcyn">.env -&gt; .env.local</tspan></text>
+
+  <!-- git -->
+  <text x="72" y="220"><tspan class="bgrn">franci</tspan><tspan class="dim">@</tspan><tspan class="bcyn">box</tspan> <tspan class="bblu">~/projects/api</tspan> <tspan class="mag">(main)</tspan> <tspan class="fg">$ git diff --stat</tspan></text>
+  <text x="72" y="248" class="wht"> src/server.ts  | 12 <tspan class="grn">++++++++</tspan><tspan class="red">----</tspan></text>
+  <text x="72" y="274" class="wht"> src/routes.ts  |  5 <tspan class="grn">+++++</tspan></text>
+  <text x="72" y="300" class="wht"> 2 files changed, <tspan class="grn">13 insertions(+)</tspan>, <tspan class="red">4 deletions(-)</tspan></text>
+
+  <!-- code -->
+  <text x="72" y="346"><tspan class="bgrn">franci</tspan><tspan class="dim">@</tspan><tspan class="bcyn">box</tspan> <tspan class="bblu">~/projects/api</tspan> <tspan class="mag">(main)</tspan> <tspan class="fg">$ cat src/server.ts</tspan></text>
+  <text x="72" y="374"><tspan class="dim">1 </tspan> <tspan class="mag">import</tspan> <tspan class="fg">{ serve }</tspan> <tspan class="mag">from</tspan> <tspan class="yel">"./http"</tspan><tspan class="fg">;</tspan></text>
+  <text x="72" y="400"><tspan class="dim">2 </tspan> <tspan class="dim">// start the API on the configured port</tspan></text>
+  <text x="72" y="426"><tspan class="dim">3 </tspan> <tspan class="mag">const</tspan> <tspan class="fg">port</tspan> <tspan class="wht">=</tspan> <tspan class="cyn">Number</tspan><tspan class="fg">(process.env.PORT ??</tspan> <tspan class="byel">8080</tspan><tspan class="fg">);</tspan></text>
+  <text x="72" y="452"><tspan class="dim">4 </tspan> <tspan class="bblu">serve</tspan><tspan class="fg">({ port, </tspan><tspan class="fg">secure:</tspan> <tspan class="bred">false</tspan><tspan class="fg"> });</tspan></text>
+
+  <!-- test run -->
+  <text x="72" y="498"><tspan class="bgrn">franci</tspan><tspan class="dim">@</tspan><tspan class="bcyn">box</tspan> <tspan class="bblu">~/projects/api</tspan> <tspan class="mag">(main)</tspan> <tspan class="fg">$ npm test</tspan></text>
+  <text x="72" y="526"><tspan class="bgrn"> ✓</tspan><tspan class="wht"> routes respond with 200</tspan>   <tspan class="bgrn">✓</tspan><tspan class="wht"> health check</tspan>   <tspan class="bred">✗</tspan><tspan class="wht"> rejects bad tokens</tspan></text>
+  <text x="72" y="552"><tspan class="byel"> warn</tspan><tspan class="wht"> 1 failing, 2 passing</tspan></text>
+
+  <!-- prompt with block cursor -->
+  <text x="72" y="598"><tspan class="bgrn">franci</tspan><tspan class="dim">@</tspan><tspan class="bcyn">box</tspan> <tspan class="bblu">~/projects/api</tspan> <tspan class="mag">(main)</tspan> <tspan class="fg">$ </tspan></text>
+  <rect x="446" y="583" width="10" height="20" fill="#9fef00"/>
+
+  <!-- palette -->
+  <g transform="translate(72,640)">
+    <rect x="0"   y="0" width="64" height="32" fill="#000000" stroke="#333333"/>
+    <rect x="72"  y="0" width="64" height="32" fill="#cc0403"/>
+    <rect x="144" y="0" width="64" height="32" fill="#19cb00"/>
+    <rect x="216" y="0" width="64" height="32" fill="#cecb00"/>
+    <rect x="288" y="0" width="64" height="32" fill="#0d73cc"/>
+    <rect x="360" y="0" width="64" height="32" fill="#cb1ed1"/>
+    <rect x="432" y="0" width="64" height="32" fill="#0dcdcd"/>
+    <rect x="504" y="0" width="64" height="32" fill="#dddddd"/>
+    <rect x="0"   y="40" width="64" height="32" fill="#767676"/>
+    <rect x="72"  y="40" width="64" height="32" fill="#f2201f"/>
+    <rect x="144" y="40" width="64" height="32" fill="#23fd00"/>
+    <rect x="216" y="40" width="64" height="32" fill="#fffd00"/>
+    <rect x="288" y="40" width="64" height="32" fill="#1a8fff"/>
+    <rect x="360" y="40" width="64" height="32" fill="#fd28ff"/>
+    <rect x="432" y="40" width="64" height="32" fill="#14ffff"/>
+    <rect x="504" y="40" width="64" height="32" fill="#ffffff"/>
+    <rect x="600" y="0" width="64" height="72" fill="#9fef00"/>
+    <rect x="672" y="0" width="64" height="72" fill="#a4b1cd"/>
+    <text x="748" y="22" class="label">foreground · cursor · accent  #9fef00</text>
+    <text x="748" y="46" class="label">selection  #a4b1cd</text>
+    <text x="748" y="70" class="label">background  #000000</text>
+  </g>
+  </g>
+</svg>
